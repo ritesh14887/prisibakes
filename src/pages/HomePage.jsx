@@ -275,60 +275,6 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
             </section>
 
-            {/* Testimonials */}
-            <section className="flex flex-col gap-space-md">
-              <div className="flex items-center justify-between">
-                <h2 className="font-headline-md text-headline-md text-primary">Warm Kitchen Love</h2>
-                <div className="flex items-center gap-1 text-tertiary">
-                  <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  <span className="font-label-md text-label-md">4.9 / 5</span>
-                </div>
-              </div>
-              <div className="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-space-xs">
-                    <div className="w-8 h-8 rounded-full bg-primary-container text-surface flex items-center justify-center font-label-md text-label-md">
-                      RK
-                    </div>
-                    <div>
-                      <p className="font-label-md text-label-md text-on-surface leading-none">Ritu Kapoor</p>
-                      <p className="font-body-sm text-[10px] text-secondary mt-1">Birthday Party Order (25 boxes)</p>
-                    </div>
-                  </div>
-                  <div className="flex text-[#E9B83F]">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                    ))}
-                  </div>
-                </div>
-                <p className="font-body-md text-body-md text-on-surface-variant italic mt-space-2xs">
-                  “The combo boxes were the absolute highlight of my son's 7th birthday! Every kid finished their pizza slice and burger. Fresh, neat, and truly homemade.”
-                </p>
-              </div>
-
-              <div className="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-space-xs">
-                    <div className="w-8 h-8 rounded-full bg-secondary text-surface flex items-center justify-center font-label-md text-label-md">
-                      AM
-                    </div>
-                    <div>
-                      <p className="font-label-md text-label-md text-on-surface leading-none">Ananya Mathur</p>
-                      <p className="font-body-sm text-[10px] text-secondary mt-1">Weekend Bread Lover</p>
-                    </div>
-                  </div>
-                  <div className="flex text-[#E9B83F]">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                    ))}
-                  </div>
-                </div>
-                <p className="font-body-md text-body-md text-on-surface-variant italic mt-space-2xs">
-                  “Once you taste PriSi's Stuffed Garlic Bread, you can never go back to commercial chain bakeries. The cheese stretch and herb aroma are divine!”
-                </p>
-              </div>
-            </section>
-
             {/* Instagram Feed */}
             <section className="flex flex-col gap-space-sm">
               <div className="flex items-center justify-between">
