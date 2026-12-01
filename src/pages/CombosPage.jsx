@@ -80,11 +80,11 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       ];
 
       return (
-        <main className="flex flex-col relative w-full pt-28 pb-36 bg-surface px-margin">
+        <main className="flex flex-col relative w-full pt-28 pb-36 px-margin">
           <div className="sr-only">Party Combos</div>
-          <div className="flex flex-col w-full">
+          <div className="flex flex-col w-full gap-space-lg">
             {/* Hero */}
-            <section className="relative w-full rounded-lg bg-surface-container-high overflow-hidden shadow-sm p-space-md mb-space-lg">
+            <section className="relative w-full rounded-lg tile-warm overflow-hidden p-space-md sm:p-space-lg">
               <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-surface-variant/40 blur-2xl pointer-events-none"></div>
               <div className="absolute -left-6 bottom-0 w-28 h-28 rounded-full bg-secondary-container/40 blur-xl pointer-events-none"></div>
               <div className="relative z-10 flex flex-col gap-space-xs">
@@ -104,7 +104,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                 <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
                   Celebrate with good food & great mood! Freshly prepared, individually boxed meal combos for school celebrations, birthday bashes & joyful get-togethers.
                 </p>
-                <div className="mt-space-xs p-space-sm rounded-lg bg-surface-container-lowest shadow-sm flex items-start gap-space-sm">
+                <div className="mt-space-xs p-space-sm rounded-lg tile-surface flex items-start gap-space-sm">
                   <div className="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shrink-0 shadow-xs">
                     <span className="material-symbols-outlined text-[20px]">magic_button</span>
                   </div>
@@ -122,18 +122,18 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </section>
 
             {/* Quick Value Highlights */}
-            <section className="grid grid-cols-3 gap-space-xs mb-space-lg text-center">
-              <div className="flex flex-col items-center justify-center p-space-xs rounded-DEFAULT bg-surface-container-low">
+            <section className="grid grid-cols-3 gap-space-sm text-center">
+              <div className="flex flex-col items-center justify-center p-space-sm rounded-DEFAULT tile-soft">
                 <span className="material-symbols-outlined text-primary text-[22px] mb-space-2xs">lunch_dining</span>
                 <span className="font-label-md text-label-md text-primary">Pre-Boxed</span>
                 <span className="font-label-sm text-label-sm text-on-surface-variant">Mess-free for kids</span>
               </div>
-              <div className="flex flex-col items-center justify-center p-space-xs rounded-DEFAULT bg-surface-container-low">
+              <div className="flex flex-col items-center justify-center p-space-sm rounded-DEFAULT tile-soft">
                 <span className="material-symbols-outlined text-primary text-[22px] mb-space-2xs">nest_eco_leaf</span>
                 <span className="font-label-md text-label-md text-primary">100% Pure Veg</span>
                 <span className="font-label-sm text-label-sm text-on-surface-variant">Safe & hygienic</span>
               </div>
-              <div className="flex flex-col items-center justify-center p-space-xs rounded-DEFAULT bg-surface-container-low">
+              <div className="flex flex-col items-center justify-center p-space-sm rounded-DEFAULT tile-soft">
                 <span className="material-symbols-outlined text-primary text-[22px] mb-space-2xs">schedule</span>
                 <span className="font-label-md text-label-md text-primary">On-Time Prep</span>
                 <span className="font-label-sm text-label-sm text-on-surface-variant">Fresh out of oven</span>
@@ -141,7 +141,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </section>
 
             {/* Featured Boxes Heading */}
-            <div className="flex items-center justify-between mb-space-md">
+            <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-headline-lg text-headline-lg text-primary">Featured Signature Boxes</h2>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">Individual carton trays with cute cartoon prints & juice packs</p>
@@ -150,9 +150,9 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Preset Combos */}
-            <div className="flex flex-col gap-space-lg mb-space-xl">
+            <div className="flex flex-col gap-space-md">
               {presetCombos.map(combo => (
-                <article key={combo.id} className="flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <article key={combo.id} className="flex flex-col bg-surface-container-lowest rounded-lg overflow-hidden tile-surface">
                   <div className="relative w-full h-48 bg-surface-container">
                     <img className="w-full h-full object-cover" src={combo.img} alt={combo.name} />
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1">
@@ -190,7 +190,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Custom Party Combo Builder */}
-            <section className="flex flex-col bg-surface-container-low rounded-lg p-space-md shadow-sm mb-space-xl">
+            <section className="flex flex-col tile-soft rounded-lg p-space-md sm:p-space-lg">
               <div className="flex items-center gap-space-2xs mb-space-2xs">
                 <span className="material-symbols-outlined text-primary text-[22px]">tune</span>
                 <h2 className="font-headline-md text-headline-md text-primary">Build Your Custom Party Combo</h2>
@@ -200,7 +200,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </p>
 
               {/* Base */}
-              <div className="flex flex-col gap-space-2xs mb-space-md">
+              <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">1. Choose Main Snack</span>
                 <div className="grid grid-cols-3 gap-space-xs">
                   {[
@@ -223,7 +223,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Sides */}
-              <div className="flex flex-col gap-space-2xs mb-space-md">
+              <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">2. Choose Side Crunchy</span>
                 <div className="grid grid-cols-2 gap-space-xs">
                   {[
@@ -245,7 +245,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Drink */}
-              <div className="flex flex-col gap-space-2xs mb-space-md">
+              <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">3. Choose Refreshment</span>
                 <div className="grid grid-cols-3 gap-space-xs">
                   {[
@@ -268,7 +268,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Slider */}
-              <div className="flex flex-col gap-space-2xs mb-space-md bg-surface-container-lowest p-space-sm rounded-DEFAULT">
+              <div className="flex flex-col gap-space-2xs p-space-sm rounded-DEFAULT tile-surface">
                 <div className="flex justify-between items-center">
                   <span className="font-label-md text-label-md text-on-surface">Kids / Guests Count</span>
                   <span className="font-headline-md text-headline-md text-primary">{guestCount} Boxes</span>
@@ -290,7 +290,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Summary Box */}
-              <div className="flex flex-col p-space-sm bg-surface-container rounded-DEFAULT gap-space-xs">
+              <div className="flex flex-col p-space-sm rounded-DEFAULT tile-warm gap-space-xs">
                 <div className="flex justify-between items-center">
                   <div>
                     <span className="font-label-sm text-label-sm text-on-surface-variant block">Estimated Price per Box</span>
@@ -313,7 +313,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </section>
 
             {/* Dedicated WhatsApp Consultation */}
-            <section className="flex flex-col rounded-lg bg-surface-container-high p-space-md shadow-sm relative overflow-hidden">
+            <section className="flex flex-col rounded-lg tile-warm p-space-md sm:p-space-lg relative overflow-hidden">
               <div className="flex items-center gap-space-2xs mb-space-2xs">
                 <span className="material-symbols-outlined text-[#25D366] text-[26px]">chat</span>
                 <h2 className="font-headline-md text-headline-md text-primary">Need Custom Menu Curation?</h2>

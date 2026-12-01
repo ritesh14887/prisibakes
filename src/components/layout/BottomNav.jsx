@@ -7,18 +7,7 @@ import { Link, useLocation } from 'react-router-dom';
 
       return (
         <>
-          <a
-            aria-label="Chat on WhatsApp"
-            className="fixed bottom-24 right-margin z-40 bg-[#25D366] text-white px-space-md py-space-xs rounded-full flex items-center gap-space-2xs shadow-[0_8px_24px_-4px_rgba(23,77,50,0.24)] hover:brightness-105 active:scale-95 transition-all"
-            href="https://wa.me/919711636718"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="material-symbols-outlined text-[22px]">chat</span>
-            <span className="font-label-md text-label-md">WhatsApp Support</span>
-          </a>
-
-          <nav className="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,21,1,0.06)]">
+          <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl z-50 pb-safe bg-surface/95 backdrop-blur-xl rounded-t-2xl border border-b-0 border-primary/5 shadow-[0_-8px_24px_-16px_rgba(46,21,1,0.2)]">
             <div className="flex justify-around items-center h-20 px-space-xs max-w-md mx-auto">
               <Link
                 to="/"

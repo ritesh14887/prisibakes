@@ -54,11 +54,11 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
       };
 
       return (
-        <main className="flex flex-col relative w-full pt-28 pb-36 bg-surface px-margin">
+        <main className="flex flex-col relative w-full pt-28 pb-36 px-margin">
           <div className="sr-only">Cart & Order</div>
-          <div className="flex flex-col w-full">
+          <div className="flex flex-col w-full gap-space-lg">
             {/* Header / Intro */}
-            <div className="flex items-center justify-between mb-space-md">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-xs">
                 <span className="inline-flex p-space-xs rounded-full bg-secondary-container text-primary">
                   <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
@@ -77,7 +77,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             </div>
 
             {/* Direct WhatsApp Fulfillment Notice */}
-            <div className="bg-surface-container-low rounded-DEFAULT p-space-sm mb-space-lg flex items-start gap-space-sm shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
+            <div className="rounded-DEFAULT p-space-sm flex items-start gap-space-sm tile-soft">
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">
                 <span className="material-symbols-outlined text-[18px]">volunteer_activism</span>
               </div>
@@ -90,14 +90,14 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             </div>
 
             {/* Cart Items List */}
-            <div className="flex flex-col gap-space-md mb-space-lg">
+            <div className="flex flex-col gap-space-md">
               <div className="flex items-center justify-between">
                 <h2 className="font-headline-md text-headline-md text-primary">Your Fresh Bakes</h2>
                 <span className="font-label-sm text-label-sm text-secondary">Step 1 of 3</span>
               </div>
 
               {cart.length === 0 ? (
-                <div className="bg-surface-container-lowest rounded-DEFAULT p-space-lg text-center shadow-sm">
+                <div className="rounded-DEFAULT p-space-lg text-center tile-surface">
                   <span className="material-symbols-outlined text-[48px] text-outline mb-space-xs">shopping_bag</span>
                   <p className="font-headline-md text-headline-md text-primary">Your cart is empty!</p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Explore our scratch bakes and add some joy.</p>
@@ -110,7 +110,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
                 </div>
               ) : (
                 cart.map(item => (
-                  <div key={item.id} className="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-[0_4px_16px_-2px_rgba(121,84,56,0.08)] flex flex-col gap-space-sm transition-all">
+                  <div key={item.id} className="bg-surface-container-lowest rounded-DEFAULT p-space-md tile-surface flex flex-col gap-space-sm">
                     <div className="flex gap-space-md">
                       <div className="w-20 h-20 rounded-DEFAULT overflow-hidden shrink-0 bg-surface-container-high relative">
                         <img className="w-full h-full object-cover" src={item.image || '/images/asset-02.jpg'} alt={item.title} />
@@ -172,12 +172,12 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             {cart.length > 0 && (
               <>
             {/* Delivery & Customer Details */}
-            <div className="flex flex-col gap-space-md mb-space-lg">
+            <div className="flex flex-col gap-space-md">
               <div className="flex items-center justify-between">
                 <h2 className="font-headline-md text-headline-md text-primary">Delivery & Contact Details</h2>
                 <span className="font-label-sm text-label-sm text-secondary">Step 2 of 3</span>
               </div>
-              <form id="checkout-form" onSubmit={handleCheckoutSubmit} className="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-[0_4px_16px_-2px_rgba(121,84,56,0.08)] flex flex-col gap-space-md">
+              <form id="checkout-form" onSubmit={handleCheckoutSubmit} className="bg-surface-container-lowest rounded-DEFAULT p-space-md sm:p-space-lg tile-surface flex flex-col gap-space-md">
                 <div className="grid grid-cols-2 gap-space-xs p-1 bg-surface-container rounded-full">
                   <button
                     onClick={() => setFulfillmentType('delivery')}
@@ -294,7 +294,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             </div>
 
             {/* Bill Summary */}
-            <div className="bg-surface-container-lowest rounded-DEFAULT p-space-md mb-space-lg shadow-[0_4px_16px_-2px_rgba(121,84,56,0.08)] flex flex-col gap-space-sm">
+            <div className="bg-surface-container-lowest rounded-DEFAULT p-space-md sm:p-space-lg tile-soft flex flex-col gap-space-sm">
               <div className="flex items-center justify-between pb-space-2xs">
                 <span className="font-headline-md text-headline-md text-primary">Bill Summary</span>
                 <span className="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary bg-secondary-container px-2 py-0.5 rounded-full">
@@ -329,15 +329,15 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
 
             {/* WhatsApp Preview Card */}
             {isCheckoutComplete && (
-              <div className="bg-surface-container-high rounded-DEFAULT p-space-md mb-space-lg shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)] flex flex-col gap-space-xs">
-              <div className="flex items-center justify-between mb-space-2xs">
+              <div className="rounded-DEFAULT p-space-md flex flex-col gap-space-xs tile-warm">
+              <div className="flex items-center justify-between">
                 <span className="flex items-center gap-space-2xs font-label-md text-label-md text-primary">
                   <span className="material-symbols-outlined text-[18px] text-[#25D366]">chat</span>
                   Pre-formatted WhatsApp Preview
                 </span>
                 <span className="font-label-sm text-label-sm text-outline">Sends to 9711636718</span>
               </div>
-              <div className="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm">
+              <div className="bg-surface-container-lowest rounded-DEFAULT p-space-md tile-surface">
                 <pre className="font-body-sm text-body-sm text-on-surface whitespace-pre-wrap font-sans leading-relaxed select-none">
                   {waText}
                 </pre>
@@ -349,7 +349,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             )}
 
             {/* Primary Action Button */}
-            <div className="flex flex-col gap-space-sm mb-space-xl">
+            <div className="flex flex-col gap-space-sm">
               <button
                 className="w-full bg-[#25D366] text-white py-4 px-space-lg rounded-full flex items-center justify-center gap-space-sm shadow-[0_8px_24px_-4px_rgba(23,77,50,0.28)] hover:brightness-105 active:scale-[0.98] transition-all"
                 type="submit"
@@ -370,7 +370,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
               </Link>
             </div>
 
-            <div className="flex items-center justify-center gap-space-xs text-center py-space-xs text-secondary mb-space-md">
+            <div className="flex items-center justify-center gap-space-xs text-center py-space-xs text-secondary">
               <span className="material-symbols-outlined text-[16px] text-primary">favorite</span>
               <span className="font-label-sm text-label-sm">Baked with Love, Shared with Joy • Phone: 9711636718</span>
             </div>

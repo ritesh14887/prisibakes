@@ -2,7 +2,7 @@ import React from 'react';
 
     function AppFooter() {
       return (
-        <footer className="mt-space-2xl pt-space-xl pb-space-lg flex flex-col items-center text-center gap-space-sm bg-surface-container-low rounded-lg p-space-lg shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
+        <footer className="mt-space-2xl pt-space-xl pb-space-lg flex flex-col items-center text-center gap-space-sm rounded-lg p-space-lg tile-soft">
           <img alt="PriSi Bakes bakery mark" className="w-20 h-20 object-contain mb-space-2xs" src="/images/brand-logo.jpeg" />
           <p className="font-headline-md text-headline-md text-primary">PriSi Bakes</p>
           <p className="font-body-sm text-body-sm text-on-surface-variant max-w-xs italic">

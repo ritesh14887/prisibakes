@@ -14,7 +14,7 @@ import { Link, useNavigate } from 'react-router-dom';
               </p>
             </div>
           )}
-          <div className={`${isSubPage ? 'h-16' : 'h-20'} px-margin flex items-center justify-between`}>
+          <div className={`${isSubPage ? 'h-16' : 'h-20'} px-margin flex items-center justify-between max-w-3xl mx-auto`}>
             <div className="flex items-center gap-space-sm">
               {isSubPage && (
                 <button
@@ -53,9 +53,6 @@ import { Link, useNavigate } from 'react-router-dom';
                   )}
                 </Link>
               )}
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
-              </div>
             </div>
           </div>
         </header>

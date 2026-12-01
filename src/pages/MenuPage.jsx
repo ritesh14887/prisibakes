@@ -152,9 +152,9 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       };
 
       return (
-        <main className="flex flex-col relative w-full pt-28 pb-36 bg-surface px-margin">
+        <main className="flex flex-col relative w-full pt-28 pb-36 px-margin">
           <div className="sr-only">Our Menu</div>
-          <div className="flex flex-col w-full pb-8">
+          <div className="flex flex-col w-full gap-space-md pb-8">
             {/* Title Badge */}
             <div className="flex flex-col items-center justify-center text-center mb-space-sm">
               <div className="inline-flex items-center gap-space-2xs px-space-md py-space-2xs rounded-full bg-secondary-container/60 text-on-secondary-fixed text-label-sm font-label-sm mb-space-xs tracking-wider uppercase">
@@ -168,7 +168,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Vegetarian & Freshness Guarantee Banner */}
-            <div className="relative overflow-hidden rounded-DEFAULT bg-surface-container-low p-space-md shadow-[0_4px_16px_-2px_rgba(121,84,56,0.07)] mb-space-md">
+            <div className="relative overflow-hidden rounded-DEFAULT tile-soft p-space-md">
               <div className="flex items-start gap-space-sm">
                 <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-primary">
                   <span className="material-symbols-outlined text-[18px]">eco</span>
@@ -216,7 +216,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               {filtered.map(item => (
                 <article
                   key={item.id}
-                  className="flex flex-col bg-surface-container-lowest rounded-DEFAULT overflow-hidden shadow-[0_4px_16px_-2px_rgba(121,84,56,0.08)]"
+                  className="flex flex-col bg-surface-container-lowest rounded-DEFAULT overflow-hidden tile-surface"
                 >
                   <div className="flex flex-row w-full p-space-sm gap-space-sm items-center">
                     <div className="relative w-28 h-28 shrink-0 rounded-DEFAULT overflow-hidden bg-surface-container">
@@ -302,7 +302,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Special Guilt-Free Callout Card */}
-            <div className="mt-space-lg rounded-DEFAULT bg-primary p-space-lg text-on-primary shadow-[0_8px_24px_-4px_rgba(23,77,50,0.22)] relative overflow-hidden">
+            <div className="mt-space-lg rounded-DEFAULT bg-gradient-to-br from-primary to-primary-container p-space-lg text-on-primary shadow-[0_10px_28px_-16px_rgba(0,53,30,0.7)] relative overflow-hidden">
               <div className="absolute -right-4 -bottom-6 opacity-15 pointer-events-none">
                 <span className="material-symbols-outlined text-[120px] text-on-primary">local_florist</span>
               </div>

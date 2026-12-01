@@ -40,8 +40,8 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       };
 
       return (
-        <main className="flex flex-col relative w-full pt-16 pb-safe bg-surface px-margin">
-          <div className="flex flex-col w-full pb-28">
+        <main className="flex flex-col relative w-full pt-16 pb-safe px-margin">
+          <div className="flex flex-col w-full gap-space-md pb-28">
             {/* Top Navigation Row */}
             <div className="flex items-center justify-between py-space-sm mb-space-xs">
               <button
@@ -66,7 +66,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Hero Visual Card */}
-            <div className="relative w-full rounded-lg overflow-hidden shadow-md bg-surface-container-lowest">
+            <div className="relative w-full rounded-lg overflow-hidden tile-surface">
               <div className="relative w-full h-64 overflow-hidden">
                 <img
                   className="w-full h-full object-cover"
@@ -101,7 +101,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Primary Info */}
-            <div className="mt-space-md bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+            <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
               <div className="flex items-start justify-between gap-space-sm">
                 <div className="flex-1">
                   <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">Golden Veggie Twist</h2>
@@ -127,9 +127,9 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </div>
 
             {/* Customization Options */}
-            <div className="mt-space-md flex flex-col gap-space-md">
+            <div className="flex flex-col gap-space-md">
               {/* Option 1: Bread Style */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+              <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
                 <div className="flex items-center justify-between mb-space-sm">
                   <div>
                     <h3 className="font-headline-md text-headline-md text-primary">Select Bread Style</h3>
@@ -187,7 +187,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Option 2: Filling */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+              <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
                 <div className="flex items-center justify-between mb-space-sm">
                   <div>
                     <h3 className="font-headline-md text-headline-md text-primary">Select Filling</h3>
@@ -266,7 +266,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Option 3: Spice Level */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+              <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
                 <div className="mb-space-sm">
                   <h3 className="font-headline-md text-headline-md text-primary">Spice Level</h3>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">Tailored freshly for your palate</span>
@@ -299,7 +299,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
 
               {/* Option 4: Special Instructions */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+              <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
                 <div className="flex items-center gap-space-xs mb-space-sm">
                   <span className="material-symbols-outlined text-secondary text-[20px]">edit_note</span>
                   <h3 className="font-headline-md text-headline-md text-primary">Special Instructions / Allergies</h3>

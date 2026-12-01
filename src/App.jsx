@@ -42,7 +42,7 @@ import AppRoutes from './routes/AppRoutes.jsx';
       const isProductDetail = location.pathname.startsWith('/product');
 
       return (
-        <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+        <div className="min-h-screen flex flex-col text-on-surface antialiased">
           <AppHeader
             cartCount={totalItemsCount}
             isSubPage={isProductDetail}

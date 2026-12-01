@@ -71,11 +71,11 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       ];
 
       return (
-        <main className="flex flex-col relative w-full pt-28 pb-36 bg-surface px-margin">
+        <main className="flex flex-col relative w-full pt-28 pb-36 px-margin">
           <div className="sr-only">Home</div>
-          <div className="flex flex-col w-full gap-y-space-xl">
+          <div className="flex flex-col w-full gap-y-space-2xl">
             {/* Hero Section */}
-            <section className="relative rounded-lg overflow-hidden bg-surface-container-low shadow-[0_8px_24px_-4px_rgba(121,84,56,0.12)]">
+            <section className="relative rounded-lg overflow-hidden tile-surface">
               <div className="relative w-full h-56 overflow-hidden">
                 <img
                   className="w-full h-full object-cover"
@@ -94,7 +94,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                   </h1>
                 </div>
               </div>
-              <div className="p-space-md flex flex-col gap-space-md bg-surface-container-low">
+              <div className="p-space-md sm:p-space-lg flex flex-col gap-space-md tile-soft">
                 <p className="font-body-md text-body-md text-on-surface-variant">
                   From aromatic garlic breads to gooey cookies, every bite is crafted with genuine love. Everything made from scratch, every single time.
                 </p>
@@ -126,21 +126,21 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                 <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Handcrafted</span>
               </div>
               <div className="grid grid-cols-3 gap-space-xs">
-                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)] hover:bg-surface-container-low transition-colors">
+                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
                   <div className="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary mb-space-xs">
                     <span className="material-symbols-outlined text-[24px]">bakery_dining</span>
                   </div>
                   <p className="font-label-md text-label-md text-on-surface">Fresh Breads</p>
                   <p className="font-body-sm text-[10px] text-on-surface-variant mt-space-2xs">Braided & Stuffed</p>
                 </Link>
-                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)] hover:bg-surface-container-low transition-colors">
+                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
                   <div className="w-12 h-12 rounded-full bg-surface-variant/80 flex items-center justify-center text-tertiary mb-space-xs">
                     <span className="material-symbols-outlined text-[24px]">cookie</span>
                   </div>
                   <p className="font-label-md text-label-md text-on-surface">Pure Cookies</p>
                   <p className="font-body-sm text-[10px] text-on-surface-variant mt-space-2xs">Gooey & Crunchy</p>
                 </Link>
-                <Link to="/combos" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)] hover:bg-surface-container-low transition-colors">
+                <Link to="/combos" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
                   <div className="w-12 h-12 rounded-full bg-tertiary-fixed/60 flex items-center justify-center text-tertiary mb-space-xs">
                     <span className="material-symbols-outlined text-[24px]">celebration</span>
                   </div>
@@ -163,7 +163,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               </div>
               <div className="grid grid-cols-2 gap-gutter">
                 {bestSellers.map((item) => (
-                  <div key={item.id} className="flex flex-col bg-surface-container-lowest rounded-DEFAULT overflow-hidden shadow-[0_4px_16px_-2px_rgba(121,84,56,0.08)]">
+                  <div key={item.id} className="flex flex-col bg-surface-container-lowest rounded-DEFAULT overflow-hidden tile-surface">
                     <div className="relative w-full h-32">
                       <img className="w-full h-full object-cover" src={item.img} alt={item.name} />
                       <div className="absolute top-2 left-2 flex gap-1">
@@ -198,7 +198,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </section>
 
             {/* Birthday & Party Specials Banner */}
-            <section className="relative rounded-lg overflow-hidden bg-surface-container-high p-space-md shadow-[0_8px_24px_-4px_rgba(121,84,56,0.14)] flex flex-col gap-space-sm">
+            <section className="relative rounded-lg overflow-hidden tile-warm p-space-md sm:p-space-lg flex flex-col gap-space-md">
               <div className="flex items-start justify-between">
                 <div className="flex flex-col">
                   <span className="font-label-sm text-label-sm text-tertiary font-bold tracking-wider flex items-center gap-1">
@@ -216,7 +216,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               <p className="font-body-md text-body-md text-on-surface-variant">
                 Make little milestones memorable! Freshly prepared mini pizzas, burgers, crispy fries, garlic bread & juice cartons packed in personalized party boxes.
               </p>
-              <div className="w-full h-36 rounded-DEFAULT overflow-hidden shadow-inner my-space-2xs">
+              <div className="w-full h-36 rounded-DEFAULT overflow-hidden my-space-2xs">
                 <img
                   className="w-full h-full object-cover"
                   src="/images/asset-11.jpg"
@@ -239,13 +239,13 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             </section>
 
             {/* Why Choose PriSi Bakes */}
-            <section className="flex flex-col gap-space-md bg-surface-container-lowest rounded-lg p-space-md shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
+            <section className="flex flex-col gap-space-md bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg tile-surface">
               <div>
                 <h2 className="font-headline-md text-headline-md text-primary">Why PriSi Bakes?</h2>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">The artisanal home kitchen difference</p>
               </div>
               <div className="grid grid-cols-1 gap-space-sm">
-                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container-low">
+                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT tile-soft">
                   <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary shrink-0">
                     <span className="material-symbols-outlined text-[20px]">oven_gen</span>
                   </div>
@@ -254,7 +254,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                     <p className="font-body-sm text-body-sm text-on-surface-variant">Never pre-stored or stale. Kneaded and baked only after you order.</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container-low">
+                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT tile-soft">
                   <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary shrink-0">
                     <span className="material-symbols-outlined text-[20px]">favorite</span>
                   </div>
@@ -263,7 +263,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                     <p className="font-body-sm text-body-sm text-on-surface-variant">100% vegetarian, eggless, zero artificial preservatives or improvers.</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container-low">
+                <div className="flex items-center gap-space-sm p-space-sm rounded-DEFAULT tile-soft">
                   <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary shrink-0">
                     <span className="material-symbols-outlined text-[20px]">tune</span>
                   </div>
