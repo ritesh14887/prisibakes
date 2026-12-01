@@ -3,10 +3,9 @@ import { useLocation } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import BottomNav from './components/layout/BottomNav.jsx';
 import AppRoutes from './routes/AppRoutes.jsx';
-import { INITIAL_CART } from './data/initialCart.js';
 
     function App() {
-      const [cart, setCart] = useState(INITIAL_CART);
+      const [cart, setCart] = useState([]);
       const location = useLocation();
 
       const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);

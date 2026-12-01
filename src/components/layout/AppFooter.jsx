@@ -3,9 +3,7 @@ import React from 'react';
     function AppFooter() {
       return (
         <footer className="mt-space-2xl pt-space-xl pb-space-lg flex flex-col items-center text-center gap-space-sm bg-surface-container-low rounded-lg p-space-lg shadow-[0_4px_16px_-2px_rgba(121,84,56,0.06)]">
-          <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-surface mb-space-2xs">
-            <span className="material-symbols-outlined text-[20px]">bakery_dining</span>
-          </div>
+          <img alt="PriSi Bakes bakery mark" className="w-20 h-20 object-contain mb-space-2xs" src="/images/brand-logo.jpeg" />
           <p className="font-headline-md text-headline-md text-primary">PriSi Bakes</p>
           <p className="font-body-sm text-body-sm text-on-surface-variant max-w-xs italic">
             “Everything made from scratch, every single time”

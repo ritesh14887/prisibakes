@@ -26,7 +26,7 @@ import { Link, useNavigate } from 'react-router-dom';
                 </button>
               )}
               <Link to="/" className="flex items-center gap-space-sm">
-                <img alt="PriSi Bakes bakery mark" className="h-8 w-auto object-contain" src="/images/brand-logo.svg" />
+                <img alt="PriSi Bakes bakery mark" className="h-12 w-12 object-contain" src="/images/brand-logo.jpeg" />
                 {!isSubPage ? (
                   <div className="flex flex-col">
                     <div className="flex items-center gap-space-2xs">
