@@ -34,7 +34,7 @@
   main > :last-child { margin-bottom: 0 !important; }
 }
 
-.nl-wrap {
+body > div.nl-wrap {
   display: none !important;
 }
 
