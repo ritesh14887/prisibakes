@@ -1,14 +1,20 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AppFooter from '../components/layout/AppFooter.jsx';
+
+const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', 'sweet', 'combos']);
 
     function MenuPage({ cartCount, cartTotal, onAddToCart }) {
       const navigate = useNavigate();
-      const [currentCategory, setCurrentCategory] = useState('all');
+      const location = useLocation();
+      const [currentCategory, setCurrentCategory] = useState(
+        () => new URLSearchParams(location.search).get('category') || 'all'
+      );
       const [activeModalItem, setActiveModalItem] = useState(null);
       const [modalCrust, setModalCrust] = useState('classic');
       const [modalSpice, setModalSpice] = useState('Medium');
       const [btnAddedMap, setBtnAddedMap] = useState({});
+      const [selectedServingMap, setSelectedServingMap] = useState({});
 
       const categories = [
         { key: 'all', label: 'All Products' },
@@ -20,15 +26,22 @@ import AppFooter from '../components/layout/AppFooter.jsx';
         { key: 'combos', label: 'Party Combos' }
       ];
 
+      useEffect(() => {
+        const requestedCategory = new URLSearchParams(location.search).get('category') || 'all';
+        setCurrentCategory(CATEGORY_KEYS.has(requestedCategory) ? requestedCategory : 'all');
+      }, [location.search]);
+
       const products = [
         {
           id: 'menu-1',
           name: 'Regular Garlic Bread',
           category: 'garlic',
-          badge1: 'Classic',
-          badge2: 'Guilt Free',
           desc: 'Freshly baked garlic bread with aromatic herbs & garlic butter.',
-          price: 149,
+          price: 89,
+          servingOptions: [
+            { key: 'classic', label: 'Classic', price: 89 },
+            { key: 'guiltFree', label: 'Guilt Free', price: 115 }
+          ],
           img: '/images/asset-15.jpg',
           canCustomize: false
         },
@@ -36,11 +49,13 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'menu-2',
           name: 'Stuffed Garlic Bread',
           category: 'garlic',
-          badge1: 'Classic',
-          badge2: 'Guilt Free',
           bestseller: true,
           desc: 'Loaded with gooey mozzarella, sweet corn & jalapeño slices.',
-          price: 189,
+          price: 159,
+          servingOptions: [
+            { key: 'classic', label: 'Classic', price: 159 },
+            { key: 'guiltFree', label: 'Guilt Free', price: 185 }
+          ],
           img: '/images/asset-16.jpg',
           canCustomize: false
         },
@@ -50,7 +65,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           category: 'garlic',
           badge1: 'Classic',
           desc: 'Beautifully braided golden loaf brushed generously with herb butter.',
-          price: 199,
+          price: 99,
           img: '/images/asset-17.jpg',
           canCustomize: false
         },
@@ -61,7 +76,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           badge1: 'Veggie',
           badge2: 'Tandoori Paneer',
           desc: 'Cheesy twist bread prepared with your custom choice of filling.',
-          price: 179,
+          price: 125,
           img: '/images/asset-18.jpg',
           canCustomize: true,
           linkToProductDetail: true
@@ -73,7 +88,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           badge1: 'Scratch Base',
           isNew: true,
           desc: 'Base made from scratch with fresh paneer, crisp bell peppers & mozzarella.',
-          price: 249,
+          price: 269,
           img: '/images/asset-19.jpg',
           canCustomize: true
         },
@@ -84,7 +99,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           badge1: 'Healthy Choice',
           isNew: true,
           desc: 'Smashed fresh avocado, tomato, crisp onion & coriander on artisan bread.',
-          price: 199,
+          price: 289,
           img: '/images/asset-20.jpg',
           canCustomize: false
         },
@@ -95,7 +110,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           badge1: 'Pure Indulgence',
           isNew: true,
           desc: 'Soft twisted sweet bread loaded with warm melted Belgian chocolate.',
-          price: 189,
+          price: 149,
           img: '/images/asset-21.jpg',
           canCustomize: false
         },
@@ -124,12 +139,18 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       const filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
 
       const handleAddClick = (item) => {
+        const selectedServing = item.servingOptions?.find(
+          option => option.key === selectedServingMap[item.id]
+        ) || item.servingOptions?.[0];
+        const selectedPrice = selectedServing?.price || item.price;
+        const selectedLabel = selectedServing?.label;
+
         onAddToCart({
-          id: item.id,
+          id: selectedServing ? `${item.id}-${selectedServing.key}` : item.id,
           title: item.name,
-          price: item.price,
+          price: selectedPrice,
           quantity: 1,
-          detail: item.desc
+          detail: selectedLabel ? `${selectedLabel} • ${item.desc}` : item.desc
         });
         setBtnAddedMap(prev => ({ ...prev, [item.id]: true }));
         setTimeout(() => {
@@ -252,9 +273,38 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                         </div>
                         <h3 className="font-headline-md text-headline-md text-on-surface leading-tight">{item.name}</h3>
                         <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">{item.desc}</p>
+                        {item.servingOptions && (
+                          <div className="flex items-center gap-1.5 mt-space-sm" role="group" aria-label={`${item.name} serving options`}>
+                            {item.servingOptions.map(option => {
+                              const selectedOption = selectedServingMap[item.id] || item.servingOptions[0].key;
+                              const isSelected = selectedOption === option.key;
+                              return (
+                                <button
+                                  key={option.key}
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() => setSelectedServingMap(prev => ({ ...prev, [item.id]: option.key }))}
+                                  className={`min-h-9 px-space-sm py-1.5 rounded-full border font-label-md text-label-md font-semibold transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
+                                    isSelected
+                                      ? 'bg-primary text-on-primary border-primary shadow-sm'
+                                      : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-variant hover:border-primary'
+                                  }`}
+                                >
+                                  <span className="inline-flex items-center gap-1">
+                                    {isSelected && <span className="material-symbols-outlined text-[15px]">check</span>}
+                                    <span>{option.label}</span>
+                                    <span className={isSelected ? 'text-on-primary/90' : 'text-primary'}>₹{option.price}</span>
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                       <div className="flex items-center justify-between pt-space-xs mt-space-2xs">
-                        <span className="font-headline-md text-headline-md text-primary font-bold">₹{item.price}</span>
+                        <span className="font-headline-md text-headline-md text-primary font-bold">
+                          ₹{item.servingOptions?.find(option => option.key === (selectedServingMap[item.id] || item.servingOptions[0].key))?.price || item.price}
+                        </span>
                         {item.canCustomize ? (
                           <div className="flex gap-1.5">
                             {item.linkToProductDetail && (

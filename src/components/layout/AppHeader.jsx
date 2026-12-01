@@ -7,10 +7,10 @@ import { Link, useNavigate } from 'react-router-dom';
       return (
         <header className="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
           {!isSubPage && (
-            <div className="bg-primary-container text-surface px-margin py-space-2xs flex items-center justify-center text-center">
-              <p className="font-label-sm text-label-sm tracking-wide text-surface-container-low flex items-center gap-space-2xs">
+            <div className="preorder-banner bg-primary-container text-surface px-margin py-space-2xs flex items-center justify-center text-center">
+              <p className="font-label-md text-label-md tracking-wide text-surface-container-low flex items-center gap-space-2xs">
                 <span className="material-symbols-outlined text-[14px]">local_shipping</span>
-                Freshly baked with love | Pre-order 4 hours in advance
+                Freshly baked with love | <span className="preorder-highlight">Pre-order 4 hours in advance</span>
               </p>
             </div>
           )}

@@ -18,7 +18,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'garlic-1',
           name: 'Regular Garlic Bread',
           desc: 'Herbed garlic butter with dip',
-          price: 149,
+          price: 89,
           badge: 'Classic',
           badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed',
           img: '/images/asset-04.jpg'
@@ -27,7 +27,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'garlic-2',
           name: 'Stuffed Garlic Bread',
           desc: 'Loaded with cheese & sweet corn',
-          price: 189,
+          price: 159,
           badge: 'Bestseller',
           badgeClass: 'bg-primary text-on-primary',
           img: '/images/asset-05.jpg'
@@ -36,7 +36,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'garlic-3',
           name: 'Braided Garlic Bread',
           desc: 'Soft plaited dough & herb butter',
-          price: 199,
+          price: 99,
           badge: 'New',
           badgeClass: 'bg-secondary-container text-on-secondary-fixed',
           img: '/images/asset-06.jpg'
@@ -45,7 +45,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'twist-1',
           name: 'Golden Veggie Twist',
           desc: 'Tandoori paneer & secret spices',
-          price: 169,
+          price: 125,
           badge: 'Paneer',
           badgeClass: 'bg-surface-variant text-on-surface-variant',
           img: '/images/asset-07.jpg'
@@ -54,7 +54,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'pizza-1',
           name: 'Homemade Pizza',
           desc: 'Custom toppings & homemade sauce',
-          price: 249,
+          price: 269,
           badge: 'Scratch Crust',
           badgeClass: 'bg-secondary-container text-on-secondary-fixed',
           img: '/images/asset-08.jpg'
@@ -63,7 +63,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
           id: 'sweet-1',
           name: 'Twisted Choco Fill',
           desc: 'Soft twist stuffed with rich chocolate',
-          price: 179,
+          price: 149,
           badge: 'Indulgent',
           badgeClass: 'bg-tertiary-container text-on-tertiary',
           img: '/images/asset-09.jpg'
@@ -126,14 +126,14 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                 <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Handcrafted</span>
               </div>
               <div className="grid grid-cols-3 gap-space-xs">
-                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
+                <Link to="/menu?category=garlic" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
                   <div className="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary mb-space-xs">
                     <span className="material-symbols-outlined text-[24px]">bakery_dining</span>
                   </div>
                   <p className="font-label-md text-label-md text-on-surface">Fresh Breads</p>
                   <p className="font-body-sm text-[10px] text-on-surface-variant mt-space-2xs">Braided & Stuffed</p>
                 </Link>
-                <Link to="/menu" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
+                <Link to="/menu?category=cookies" className="flex flex-col items-center text-center p-space-sm bg-surface-container-lowest rounded-DEFAULT tile-surface">
                   <div className="w-12 h-12 rounded-full bg-surface-variant/80 flex items-center justify-center text-tertiary mb-space-xs">
                     <span className="material-symbols-outlined text-[24px]">cookie</span>
                   </div>

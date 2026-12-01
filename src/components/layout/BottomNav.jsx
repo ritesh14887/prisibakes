@@ -20,6 +20,7 @@ import { Link, useLocation } from 'react-router-dom';
               </Link>
               <Link
                 to="/menu"
+                onClick={() => window.scrollTo(0, 0)}
                 className={`flex flex-col items-center justify-center gap-space-2xs w-16 h-14 transition-colors ${
                   current === '/menu' ? 'text-primary font-bold' : 'text-on-surface-variant'
                 }`}

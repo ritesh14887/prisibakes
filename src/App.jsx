@@ -1,12 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import BottomNav from './components/layout/BottomNav.jsx';
 import AppRoutes from './routes/AppRoutes.jsx';
 
+const CART_STORAGE_KEY = 'prisi-bakes-cart';
+
+function loadCart() {
+  if (typeof window === 'undefined') return [];
+
+  try {
+    const storedCart = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!storedCart) return [];
+
+    const parsedCart = JSON.parse(storedCart);
+    if (!Array.isArray(parsedCart) || !parsedCart.every(item =>
+      item &&
+      typeof item.id === 'string' &&
+      typeof item.title === 'string' &&
+      Number.isFinite(item.price) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0 &&
+      typeof item.detail === 'string'
+    )) {
+      throw new Error('Stored cart has an invalid format.');
+    }
+
+    return parsedCart;
+  } catch (error) {
+    console.error('Unable to restore the saved cart from local storage.', error);
+    return [];
+  }
+}
+
     function App() {
-      const [cart, setCart] = useState([]);
+      const [cart, setCart] = useState(loadCart);
       const location = useLocation();
+
+      useEffect(() => {
+        window.scrollTo(0, 0);
+      }, [location.pathname, location.search]);
+
+      useEffect(() => {
+        try {
+          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (error) {
+          console.error('Unable to save the cart to local storage.', error);
+        }
+      }, [cart]);
 
       const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
       const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -39,6 +80,10 @@ import AppRoutes from './routes/AppRoutes.jsx';
         setCart(prev => prev.filter(item => item.id !== id));
       };
 
+      const handleClearCart = () => {
+        setCart([]);
+      };
+
       const isProductDetail = location.pathname.startsWith('/product');
 
       return (
@@ -56,6 +101,7 @@ import AppRoutes from './routes/AppRoutes.jsx';
             onAddToCart={handleAddToCart}
             onUpdateQty={handleUpdateQty}
             onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
           />
 
           {/* Persistent bottom nav on main views */}

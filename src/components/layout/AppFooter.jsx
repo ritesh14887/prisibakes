@@ -16,7 +16,7 @@ import React from 'react';
               <span className="material-symbols-outlined text-[16px]">call</span>9711636718
             </a>
           </div>
-          <p className="font-label-sm text-label-sm text-outline mt-space-xs">© 2024 PriSi Bakes. All artisanal rights reserved.</p>
+          <p className="font-label-sm text-label-sm text-outline mt-space-xs">© 2026 PriSi Bakes. All rights reserved.</p>
         </footer>
       );
     }

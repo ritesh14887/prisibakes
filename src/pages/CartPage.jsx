@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppFooter from '../components/layout/AppFooter.jsx';
 
-function CartPage({ cart, onUpdateQty, onRemoveItem }) {
+function CartPage({ cart, onUpdateQty, onRemoveItem, onClearCart }) {
   const [fulfillmentType, setFulfillmentType] = useState('delivery');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -10,7 +10,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
   const [timeSlot, setTimeSlot] = useState('');
   const [instructions, setInstructions] = useState('');
 
-  const deliveryFee = fulfillmentType === 'delivery' ? 50 : 0;
+  const deliveryFee = fulfillmentType === 'delivery' ? 20 : 0;
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const totalPayable = subtotal + deliveryFee;
 
@@ -93,7 +93,21 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
             <div className="flex flex-col gap-space-md">
               <div className="flex items-center justify-between">
                 <h2 className="font-headline-md text-headline-md text-primary">Your Fresh Bakes</h2>
-                <span className="font-label-sm text-label-sm text-secondary">Step 1 of 3</span>
+                {cart.length > 0 && (
+                  <div className="flex items-center gap-space-sm">
+                    <button
+                      onClick={() => {
+                        if (window.confirm('Clear all items from your cart?')) onClearCart();
+                      }}
+                      className="inline-flex items-center gap-1 px-space-sm py-space-xs rounded-full text-error font-label-sm text-label-sm hover:bg-error/10 transition-colors"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
+                      Clear cart
+                    </button>
+                    <span className="font-label-sm text-label-sm text-secondary">Step 1 of 3</span>
+                  </div>
+                )}
               </div>
 
               {cart.length === 0 ? (
@@ -308,7 +322,7 @@ function CartPage({ cart, onUpdateQty, onRemoveItem }) {
               </div>
               <div className="flex justify-between items-center text-on-surface-variant font-body-md text-body-md">
                 <span className="flex items-center gap-1">
-                  Estimated Delivery / Packing
+                  Handling / Packing Charges
                   <span className="material-symbols-outlined text-[14px] text-outline" title="Free pickup available at bakery">info</span>
                 </span>
                 <span className="font-label-md text-label-md text-on-surface">

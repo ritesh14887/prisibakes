@@ -6,7 +6,7 @@ import CombosPage from '../pages/CombosPage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import CartPage from '../pages/CartPage.jsx';
 
-function AppRoutes({ cart, cartCount, cartTotal, onAddToCart, onUpdateQty, onRemoveItem }) {
+function AppRoutes({ cart, cartCount, cartTotal, onAddToCart, onUpdateQty, onRemoveItem, onClearCart }) {
   return (
     <Routes>
       <Route path="/" element={<HomePage onAddToCart={onAddToCart} />} />
@@ -32,6 +32,7 @@ function AppRoutes({ cart, cartCount, cartTotal, onAddToCart, onUpdateQty, onRem
             cart={cart}
             onUpdateQty={onUpdateQty}
             onRemoveItem={onRemoveItem}
+            onClearCart={onClearCart}
           />
         }
       />
