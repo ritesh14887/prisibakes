@@ -34,8 +34,12 @@
   main > :last-child { margin-bottom: 0 !important; }
 }
 
-body > div.nl-wrap {
+body > div:not(#root) {
   display: none !important;
+}
+
+.site-bottom-nav {
+  z-index: 2147483647 !important;
 }
 
 .tile-surface,
