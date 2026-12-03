@@ -142,6 +142,11 @@ const CATEGORY_KEYS = new Set(categories.map(category => category.key));
                               {item.badge2}
                             </span>
                           )}
+                          {item.sizeBadge && (
+                            <span className="px-space-xs py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm">
+                              {item.sizeBadge}
+                            </span>
+                          )}
                         </div>
                         <h3 className="font-headline-md text-headline-md text-on-surface leading-tight">{item.name}</h3>
                         <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">{item.desc}</p>

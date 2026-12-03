@@ -9,15 +9,9 @@ import combosPageData from '../data/combosPage.json';
       const [selectedSide, setSelectedSide] = useState(sides[0]);
       const [selectedDrink, setSelectedDrink] = useState(drinks[0]);
       const [guestCount, setGuestCount] = useState(defaultGuestCount);
-      const [toastMsg, setToastMsg] = useState('');
 
       const perBox = selectedBase.cost + selectedSide.cost + selectedDrink.cost;
       const totalPartyCost = perBox * guestCount;
-
-      const triggerToast = (msg) => {
-        setToastMsg(msg);
-        setTimeout(() => setToastMsg(''), 2500);
-      };
 
       const handleAddPresetCombo = (title, pricePerBox, defaultBoxes = 5) => {
         onAddToCart({
@@ -27,7 +21,6 @@ import combosPageData from '../data/combosPage.json';
           quantity: 1,
           detail: `Box of ${defaultBoxes} (Party Combo Set @ ₹${pricePerBox}/box)`
         });
-        triggerToast(`Added ${defaultBoxes} boxes of "${title}" to your tray!`);
       };
 
       const handleBookViaWhatsApp = () => {
@@ -288,16 +281,6 @@ import combosPageData from '../data/combosPage.json';
                 </span>
               </div>
             </section>
-          </div>
-
-          {/* Toast Notification */}
-          <div
-            className={`fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-primary text-on-primary px-space-md py-space-xs rounded-full shadow-lg font-label-md text-label-md flex items-center gap-space-2xs pointer-events-none transition-opacity duration-300 ${
-              toastMsg ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">celebration</span>
-            <span>{toastMsg}</span>
           </div>
 
           <AppFooter />

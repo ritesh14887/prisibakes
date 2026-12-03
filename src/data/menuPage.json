@@ -112,18 +112,42 @@
       "name": "Choco Chunk Cookies",
       "category": "cookies",
       "badge1": "Fresh Batch",
-      "desc": "Box of 4. Crispy edges, chewy gooey center with premium cocoa.",
-      "price": 159,
+      "sizeBadge": "250gm",
+      "desc": "Crispy edges and a chewy, gooey center with premium cocoa.",
+      "price": 215,
       "img": "/images/asset-22.jpg",
       "canCustomize": false
     },
     {
       "id": "menu-9",
-      "name": "Artisan Butter Cookies",
+      "name": "Choco Chips Cookies",
       "category": "cookies",
-      "badge1": "Pure Butter",
-      "desc": "Melt-in-mouth classic bakery style cookies, baked with farm butter.",
-      "price": 139,
+      "badge1": "Whole Wheat & Khaand",
+      "sizeBadge": "250gm",
+      "desc": "Chocolate chip cookies made with whole wheat and khaand.",
+      "price": 215,
+      "img": "/images/asset-22.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-10",
+      "name": "Coconut Cookies",
+      "category": "cookies",
+      "badge1": "Fresh Batch",
+      "sizeBadge": "250gm",
+      "desc": "Crunchy, coconutty cookies baked fresh in small batches.",
+      "price": 180,
+      "img": "/images/asset-23.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-11",
+      "name": "Naan Khatai",
+      "category": "cookies",
+      "badge1": "Traditional",
+      "sizeBadge": "250gm",
+      "desc": "Traditional, buttery naan khatai baked fresh.",
+      "price": 180,
       "img": "/images/asset-23.jpg",
       "canCustomize": false
     }

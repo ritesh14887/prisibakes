@@ -36,11 +36,19 @@ function loadCart() {
 
     function App() {
       const [cart, setCart] = useState(loadCart);
+      const [cartNotice, setCartNotice] = useState('');
       const location = useLocation();
 
       useEffect(() => {
         window.scrollTo(0, 0);
       }, [location.pathname, location.search]);
+
+      useEffect(() => {
+        if (!cartNotice) return undefined;
+
+        const timeoutId = window.setTimeout(() => setCartNotice(''), 2500);
+        return () => window.clearTimeout(timeoutId);
+      }, [cartNotice]);
 
       useEffect(() => {
         try {
@@ -63,6 +71,7 @@ function loadCart() {
           }
           return [...prev, newItem];
         });
+        setCartNotice(`${newItem.title} added to cart`);
       };
 
       const handleUpdateQty = (id, delta) => {
@@ -110,6 +119,17 @@ function loadCart() {
 
           {/* Persistent bottom nav on main views */}
           {!isProductDetail && <BottomNav cartCount={totalItemsCount} />}
+
+          {cartNotice && (
+            <div
+              className="fixed top-[calc(6rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[70] max-w-[calc(100vw-2rem)] px-space-md py-space-xs rounded-full bg-primary text-on-primary shadow-lg font-label-md text-label-md flex items-center gap-space-2xs pointer-events-none"
+              role="status"
+              aria-live="polite"
+            >
+              <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+              <span>{cartNotice}</span>
+            </div>
+          )}
         </div>
       );
     }
