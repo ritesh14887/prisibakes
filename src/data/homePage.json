@@ -1,0 +1,58 @@
+{
+  "bestSellers": [
+    {
+      "id": "garlic-1",
+      "name": "Regular Garlic Bread",
+      "desc": "Herbed garlic butter with dip",
+      "price": 89,
+      "badge": "Classic",
+      "badgeClass": "bg-tertiary-fixed text-on-tertiary-fixed",
+      "img": "/images/asset-04.jpg"
+    },
+    {
+      "id": "garlic-2",
+      "name": "Stuffed Garlic Bread",
+      "desc": "Loaded with cheese & sweet corn",
+      "price": 159,
+      "badge": "Bestseller",
+      "badgeClass": "bg-primary text-on-primary",
+      "img": "/images/asset-05.jpg"
+    },
+    {
+      "id": "garlic-3",
+      "name": "Braided Garlic Bread",
+      "desc": "Soft plaited dough & herb butter",
+      "price": 99,
+      "badge": "New",
+      "badgeClass": "bg-secondary-container text-on-secondary-fixed",
+      "img": "/images/asset-06.jpg"
+    },
+    {
+      "id": "twist-1",
+      "name": "Golden Veggie Twist",
+      "desc": "Tandoori paneer & secret spices",
+      "price": 125,
+      "badge": "Paneer",
+      "badgeClass": "bg-surface-variant text-on-surface-variant",
+      "img": "/images/asset-07.jpg"
+    },
+    {
+      "id": "pizza-1",
+      "name": "Homemade Pizza",
+      "desc": "Custom toppings & homemade sauce",
+      "price": 269,
+      "badge": "Scratch Crust",
+      "badgeClass": "bg-secondary-container text-on-secondary-fixed",
+      "img": "/images/asset-08.jpg"
+    },
+    {
+      "id": "sweet-1",
+      "name": "Twisted Choco Fill",
+      "desc": "Soft twist stuffed with rich chocolate",
+      "price": 149,
+      "badge": "Indulgent",
+      "badgeClass": "bg-tertiary-container text-on-tertiary",
+      "img": "/images/asset-09.jpg"
+    }
+  ]
+}

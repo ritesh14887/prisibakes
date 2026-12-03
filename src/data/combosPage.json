@@ -1,0 +1,55 @@
+{
+  "presetCombos": [
+    {
+      "id": "preset-1",
+      "name": "Pizza Slice + Burger + Cold Drink",
+      "price": 189,
+      "desc": "Fresh oven-baked pan pizza slice, handcrafted veggie burger with melting cheddar, and a chilled bubbly beverage.",
+      "badge": "Most Popular for Kids",
+      "badgeClass": "bg-tertiary-fixed text-on-tertiary-fixed",
+      "img": "/images/asset-24.jpg"
+    },
+    {
+      "id": "preset-2",
+      "name": "Pizza Slice + French Fries + Real Fruit Juice",
+      "price": 179,
+      "desc": "Cheese pizza slice, golden crispy french fries in party carton, and a Real Fruit Power juice pack.",
+      "badge": "Party Favorite",
+      "badgeClass": "bg-secondary-container text-on-secondary-container",
+      "img": "/images/asset-25.jpg"
+    },
+    {
+      "id": "preset-3",
+      "name": "Sandwich + French Fries + Real Fruit Juice",
+      "price": 159,
+      "desc": "Multi-layer fresh garden vegetable club sandwich with creamy spread, crisp potato fries, and Real Fruit juice.",
+      "badge": "Light & Fresh",
+      "badgeClass": "bg-surface-variant text-on-surface",
+      "img": "/images/asset-26.jpg"
+    },
+    {
+      "id": "preset-4",
+      "name": "Burger + Garlic Bread + French Fries + Real Juice",
+      "price": 219,
+      "desc": "Veggie cheese burger, herb garlic bread slices, crispy potato fries, and a Real Fruit Power juice pack.",
+      "badge": "Grand Feast Box",
+      "badgeClass": "bg-tertiary-fixed text-on-tertiary-fixed",
+      "img": "/images/asset-27.jpg"
+    }
+  ],
+  "bases": [
+    { "name": "Pizza Slice", "cost": 80 },
+    { "name": "Veg Burger", "cost": 85 },
+    { "name": "Club Sandwich", "cost": 70 }
+  ],
+  "sides": [
+    { "name": "French Fries", "cost": 60 },
+    { "name": "Garlic Bread (2 pcs)", "cost": 55 }
+  ],
+  "drinks": [
+    { "name": "Real Fruit Juice", "cost": 35 },
+    { "name": "Cold Drink", "cost": 40 },
+    { "name": "Chocolate Shake", "cost": 65 }
+  ],
+  "defaultGuestCount": 15
+}

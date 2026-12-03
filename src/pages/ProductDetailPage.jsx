@@ -1,20 +1,26 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import AppFooter from '../components/layout/AppFooter.jsx';
+import productDetailData from '../data/productDetailPage.json';
+import menuPageData from '../data/menuPage.json';
+import PizzaDetailPage from './PizzaDetailPage.jsx';
 
-    function ProductDetailPage({ onAddToCart }) {
+const twistProduct = menuPageData.products.find(product => product.id === 'menu-4');
+
+    function GoldenVeggieTwistDetailPage({ onAddToCart }) {
       const navigate = useNavigate();
+      const { spiceLevels } = productDetailData;
       const [breadStyle, setBreadStyle] = useState('classic');
       const [breadAddon, setBreadAddon] = useState(0);
-      const [filling, setFilling] = useState('paneer');
-      const [fillingAddon, setFillingAddon] = useState(0);
+      const [filling, setFilling] = useState(twistProduct.servingOptions[0].key);
       const [spiceLevel, setSpiceLevel] = useState('medium');
       const [instructions, setInstructions] = useState('');
       const [quantity, setQuantity] = useState(1);
       const [isAdded, setIsAdded] = useState(false);
 
-      const baseUnitPrice = 179;
-      const unitPrice = baseUnitPrice + breadAddon + fillingAddon;
+      const selectedFilling = twistProduct.servingOptions.find(option => option.key === filling)
+        || twistProduct.servingOptions[0];
+      const unitPrice = selectedFilling.price + breadAddon;
       const totalPrice = unitPrice * quantity;
 
       const handleBreadChange = (style, addon) => {
@@ -22,18 +28,17 @@ import AppFooter from '../components/layout/AppFooter.jsx';
         setBreadAddon(addon);
       };
 
-      const handleFillingChange = (fill, addon) => {
+      const handleFillingChange = (fill) => {
         setFilling(fill);
-        setFillingAddon(addon);
       };
 
       const handleAddCart = () => {
         onAddToCart({
           id: `product-twist-${Date.now()}`,
-          title: 'Golden Veggie Twist',
+          title: twistProduct.name,
           price: unitPrice,
           quantity: quantity,
-          detail: `${breadStyle === 'wheat' ? 'Whole Wheat' : 'Classic Crust'} • ${filling} • Spice: ${spiceLevel}`
+          detail: `${selectedFilling.label} • ${breadStyle === 'wheat' ? 'Whole Wheat' : 'Classic Crust'} • Spice: ${spiceLevel}`
         });
         setIsAdded(true);
         setTimeout(() => setIsAdded(false), 1600);
@@ -104,7 +109,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
             <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
               <div className="flex items-start justify-between gap-space-sm">
                 <div className="flex-1">
-                  <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">Golden Veggie Twist</h2>
+                  <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">{twistProduct.name}</h2>
                   <p className="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
                     Hand-twisted artisan dough rolled with melted mozzarella, aromatic Italian herbs, and your choice of spiced filling. Baked fresh from scratch every single time.
                   </p>
@@ -190,78 +195,32 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               <div className="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-lg tile-surface">
                 <div className="flex items-center justify-between mb-space-sm">
                   <div>
-                    <h3 className="font-headline-md text-headline-md text-primary">Select Filling</h3>
-                    <span className="font-body-sm text-body-sm text-on-surface-variant">Choose your signature stuffing</span>
+                    <h3 className="font-headline-md text-headline-md text-primary">Choose Your Twist</h3>
+                    <span className="font-body-sm text-body-sm text-on-surface-variant">Choose one signature filling</span>
                   </div>
                   <span className="font-label-sm bg-secondary-container text-on-secondary-fixed-variant px-space-sm py-0.5 rounded-full">Required</span>
                 </div>
                 <div className="flex flex-col gap-space-xs">
-                  <label
-                    onClick={() => handleFillingChange('paneer', 0)}
-                    className={`relative flex items-center justify-between p-space-md rounded-DEFAULT cursor-pointer transition-all hover:bg-surface-container ${
-                      filling === 'paneer' ? 'bg-secondary-container/50' : 'bg-surface-container-low'
-                    }`}
-                  >
-                    <div className="flex items-center gap-space-sm">
-                      <input
-                        checked={filling === 'paneer'}
-                        onChange={() => handleFillingChange('paneer', 0)}
-                        className="w-5 h-5 accent-primary cursor-pointer"
-                        name="filling"
-                        type="radio"
-                      />
-                      <div>
-                        <div className="flex items-center gap-space-2xs">
-                          <span className="font-label-lg text-label-lg text-on-surface">Tandoori Paneer</span>
-                          <span className="font-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-1.5 py-0.2 rounded">Bestseller</span>
-                        </div>
-                        <span className="font-body-sm text-body-sm text-on-surface-variant">House special tandoor-marinated cottage cheese</span>
-                      </div>
-                    </div>
-                    <span className="font-label-md text-label-md text-primary shrink-0">Included</span>
-                  </label>
-                  <label
-                    onClick={() => handleFillingChange('veggie', 0)}
-                    className={`relative flex items-center justify-between p-space-md rounded-DEFAULT cursor-pointer transition-all hover:bg-surface-container ${
-                      filling === 'veggie' ? 'bg-secondary-container/50' : 'bg-surface-container-low'
-                    }`}
-                  >
-                    <div className="flex items-center gap-space-sm">
-                      <input
-                        checked={filling === 'veggie'}
-                        onChange={() => handleFillingChange('veggie', 0)}
-                        className="w-5 h-5 accent-primary cursor-pointer"
-                        name="filling"
-                        type="radio"
-                      />
-                      <div>
-                        <span className="font-label-lg text-label-lg text-on-surface block">Farm Fresh Veggie & Sweet Corn</span>
-                        <span className="font-body-sm text-body-sm text-on-surface-variant">Crisp bell peppers, sweetcorn & cracked pepper</span>
-                      </div>
-                    </div>
-                    <span className="font-label-md text-label-md text-primary shrink-0">Included</span>
-                  </label>
-                  <label
-                    onClick={() => handleFillingChange('cheese_burst', 30)}
-                    className={`relative flex items-center justify-between p-space-md rounded-DEFAULT cursor-pointer transition-all hover:bg-surface-container ${
-                      filling === 'cheese_burst' ? 'bg-secondary-container/50' : 'bg-surface-container-low'
-                    }`}
-                  >
-                    <div className="flex items-center gap-space-sm">
-                      <input
-                        checked={filling === 'cheese_burst'}
-                        onChange={() => handleFillingChange('cheese_burst', 30)}
-                        className="w-5 h-5 accent-primary cursor-pointer"
-                        name="filling"
-                        type="radio"
-                      />
-                      <div>
-                        <span className="font-label-lg text-label-lg text-on-surface block">Cheesy Garlic Burst</span>
-                        <span className="font-body-sm text-body-sm text-on-surface-variant">Double mozzarella roll with roasted garlic cream</span>
-                      </div>
-                    </div>
-                    <span className="font-label-md text-label-md text-primary shrink-0">+₹30</span>
-                  </label>
+                  {twistProduct.servingOptions.map(option => (
+                    <label
+                      key={option.key}
+                      className={`relative flex items-center justify-between p-space-md rounded-DEFAULT cursor-pointer transition-all hover:bg-surface-container ${
+                        filling === option.key ? 'bg-secondary-container/50' : 'bg-surface-container-low'
+                      }`}
+                    >
+                      <span className="flex items-center gap-space-sm">
+                        <input
+                          checked={filling === option.key}
+                          onChange={() => handleFillingChange(option.key)}
+                          className="w-5 h-5 accent-primary cursor-pointer"
+                          name="filling"
+                          type="radio"
+                        />
+                        <span className="font-label-lg text-label-lg text-on-surface">{option.label}</span>
+                      </span>
+                      <span className="font-label-md text-label-md text-primary shrink-0">₹{option.price}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
 
@@ -272,11 +231,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
                   <span className="font-body-sm text-body-sm text-on-surface-variant">Tailored freshly for your palate</span>
                 </div>
                 <div className="grid grid-cols-3 gap-space-xs p-space-2xs bg-surface-container-low rounded-full">
-                  {[
-                    { key: 'mild', label: 'Mild', sub: 'Kid friendly' },
-                    { key: 'medium', label: 'Medium', sub: 'Balanced' },
-                    { key: 'spicy', label: 'Spicy', sub: 'Desi kick' }
-                  ].map(lvl => (
+                  {spiceLevels.map(lvl => (
                     <label
                       key={lvl.key}
                       onClick={() => setSpiceLevel(lvl.key)}
@@ -377,6 +332,18 @@ import AppFooter from '../components/layout/AppFooter.jsx';
       );
     }
 
-    // SCREEN 5: Cart & Order Review Screen (WhatsApp Checkout)
+function ProductDetailPage({ onAddToCart }) {
+  const { productId } = useParams();
+
+  if (productId === 'menu-5') {
+    return <PizzaDetailPage onAddToCart={onAddToCart} />;
+  }
+
+  if (productId === 'menu-4' || productId === 'golden-veggie-twist') {
+    return <GoldenVeggieTwistDetailPage onAddToCart={onAddToCart} />;
+  }
+
+  return <Navigate to="/menu" replace />;
+}
 
 export default ProductDetailPage;

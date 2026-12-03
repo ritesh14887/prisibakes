@@ -1,0 +1,7 @@
+{
+  "spiceLevels": [
+    { "key": "mild", "label": "Mild", "sub": "Kid friendly" },
+    { "key": "medium", "label": "Medium", "sub": "Balanced" },
+    { "key": "spicy", "label": "Spicy", "sub": "Desi kick" }
+  ]
+}

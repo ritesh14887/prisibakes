@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import BottomNav from './components/layout/BottomNav.jsx';
 import AppRoutes from './routes/AppRoutes.jsx';
+import menuPageData from './data/menuPage.json';
 
 const CART_STORAGE_KEY = 'prisi-bakes-cart';
 
@@ -85,13 +86,16 @@ function loadCart() {
       };
 
       const isProductDetail = location.pathname.startsWith('/product');
+      const activeProduct = menuPageData.products.find(
+        product => location.pathname === `/product/${product.id}`
+      );
 
       return (
         <div className="min-h-screen flex flex-col text-on-surface antialiased">
           <AppHeader
             cartCount={totalItemsCount}
             isSubPage={isProductDetail}
-            subTitle={isProductDetail ? "Golden Veggie Twist" : ""}
+            subTitle={isProductDetail ? activeProduct?.name || 'Golden Veggie Twist' : ''}
           />
 
           <AppRoutes

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AppFooter from '../components/layout/AppFooter.jsx';
+import menuPageData from '../data/menuPage.json';
 
-const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', 'sweet', 'combos']);
+const { categories, products } = menuPageData;
+const CATEGORY_KEYS = new Set(categories.map(category => category.key));
 
     function MenuPage({ cartCount, cartTotal, onAddToCart }) {
       const navigate = useNavigate();
@@ -10,138 +12,22 @@ const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', '
       const [currentCategory, setCurrentCategory] = useState(
         () => new URLSearchParams(location.search).get('category') || 'all'
       );
-      const [activeModalItem, setActiveModalItem] = useState(null);
-      const [modalCrust, setModalCrust] = useState('classic');
-      const [modalSpice, setModalSpice] = useState('Medium');
       const [btnAddedMap, setBtnAddedMap] = useState({});
       const [selectedServingMap, setSelectedServingMap] = useState({});
-
-      const categories = [
-        { key: 'all', label: 'All Products' },
-        { key: 'garlic', label: 'Garlic Breads' },
-        { key: 'twists', label: 'Breads & Twists' },
-        { key: 'pizzas', label: 'Pizzas & Toast' },
-        { key: 'cookies', label: 'Homemade Cookies' },
-        { key: 'sweet', label: 'Sweet Treats' },
-        { key: 'combos', label: 'Party Combos' }
-      ];
 
       useEffect(() => {
         const requestedCategory = new URLSearchParams(location.search).get('category') || 'all';
         setCurrentCategory(CATEGORY_KEYS.has(requestedCategory) ? requestedCategory : 'all');
       }, [location.search]);
 
-      const products = [
-        {
-          id: 'menu-1',
-          name: 'Regular Garlic Bread',
-          category: 'garlic',
-          desc: 'Freshly baked garlic bread with aromatic herbs & garlic butter.',
-          price: 89,
-          servingOptions: [
-            { key: 'classic', label: 'Classic', price: 89 },
-            { key: 'guiltFree', label: 'Guilt Free', price: 115 }
-          ],
-          img: '/images/asset-15.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-2',
-          name: 'Stuffed Garlic Bread',
-          category: 'garlic',
-          bestseller: true,
-          desc: 'Loaded with gooey mozzarella, sweet corn & jalapeño slices.',
-          price: 159,
-          servingOptions: [
-            { key: 'classic', label: 'Classic', price: 159 },
-            { key: 'guiltFree', label: 'Guilt Free', price: 185 }
-          ],
-          img: '/images/asset-16.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-3',
-          name: 'Braided Garlic Bread',
-          category: 'garlic',
-          badge1: 'Classic',
-          desc: 'Beautifully braided golden loaf brushed generously with herb butter.',
-          price: 99,
-          img: '/images/asset-17.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-4',
-          name: 'Golden Veggie Twist',
-          category: 'twists',
-          badge1: 'Veggie',
-          badge2: 'Tandoori Paneer',
-          desc: 'Cheesy twist bread prepared with your custom choice of filling.',
-          price: 125,
-          img: '/images/asset-18.jpg',
-          canCustomize: true,
-          linkToProductDetail: true
-        },
-        {
-          id: 'menu-5',
-          name: 'Homemade Pizza',
-          category: 'pizzas',
-          badge1: 'Scratch Base',
-          isNew: true,
-          desc: 'Base made from scratch with fresh paneer, crisp bell peppers & mozzarella.',
-          price: 269,
-          img: '/images/asset-19.jpg',
-          canCustomize: true
-        },
-        {
-          id: 'menu-6',
-          name: 'Avocado Toast',
-          category: 'pizzas',
-          badge1: 'Healthy Choice',
-          isNew: true,
-          desc: 'Smashed fresh avocado, tomato, crisp onion & coriander on artisan bread.',
-          price: 289,
-          img: '/images/asset-20.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-7',
-          name: 'Twisted Choco Fill',
-          category: 'sweet',
-          badge1: 'Pure Indulgence',
-          isNew: true,
-          desc: 'Soft twisted sweet bread loaded with warm melted Belgian chocolate.',
-          price: 149,
-          img: '/images/asset-21.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-8',
-          name: 'Choco Chunk Cookies',
-          category: 'cookies',
-          badge1: 'Fresh Batch',
-          desc: 'Box of 4. Crispy edges, chewy gooey center with premium cocoa.',
-          price: 159,
-          img: '/images/asset-22.jpg',
-          canCustomize: false
-        },
-        {
-          id: 'menu-9',
-          name: 'Artisan Butter Cookies',
-          category: 'cookies',
-          badge1: 'Pure Butter',
-          desc: 'Melt-in-mouth classic bakery style cookies, baked with farm butter.',
-          price: 139,
-          img: '/images/asset-23.jpg',
-          canCustomize: false
-        }
-      ];
-
       const filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
 
+      const getSelectedServing = item => item.servingOptions?.find(
+        option => option.key === selectedServingMap[item.id]
+      ) || item.servingOptions?.[0];
+
       const handleAddClick = (item) => {
-        const selectedServing = item.servingOptions?.find(
-          option => option.key === selectedServingMap[item.id]
-        ) || item.servingOptions?.[0];
+        const selectedServing = getSelectedServing(item);
         const selectedPrice = selectedServing?.price || item.price;
         const selectedLabel = selectedServing?.label;
 
@@ -156,20 +42,6 @@ const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', '
         setTimeout(() => {
           setBtnAddedMap(prev => ({ ...prev, [item.id]: false }));
         }, 1200);
-      };
-
-      const handleModalConfirm = () => {
-        if (!activeModalItem) return;
-        const extra = modalCrust === 'wheat' ? 20 : 0;
-        const finalPrice = activeModalItem.price + extra;
-        onAddToCart({
-          id: `${activeModalItem.id}-${Date.now()}`,
-          title: activeModalItem.name,
-          price: finalPrice,
-          quantity: 1,
-          detail: `${modalCrust === 'wheat' ? 'Whole Wheat Crust' : 'Classic Crust'} • Spice: ${modalSpice}`
-        });
-        setActiveModalItem(null);
       };
 
       return (
@@ -302,34 +174,18 @@ const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', '
                         )}
                       </div>
                       <div className="flex items-center justify-between pt-space-xs mt-space-2xs">
-                        <span className="font-headline-md text-headline-md text-primary font-bold">
-                          ₹{item.servingOptions?.find(option => option.key === (selectedServingMap[item.id] || item.servingOptions[0].key))?.price || item.price}
+                            <span className="font-headline-md text-headline-md text-primary font-bold">
+                          ₹{getSelectedServing(item)?.price || item.price}
                         </span>
                         {item.canCustomize ? (
-                          <div className="flex gap-1.5">
-                            {item.linkToProductDetail && (
-                              <button
-                                onClick={() => navigate('/product/golden-veggie-twist')}
-                                className="px-space-xs py-space-xs rounded-full bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-variant flex items-center gap-0.5"
-                                type="button"
-                              >
-                                <span>Details</span>
-                                <span className="material-symbols-outlined text-[14px]">visibility</span>
-                              </button>
-                            )}
-                            <button
-                              onClick={() => {
-                                setActiveModalItem(item);
-                                setModalCrust('classic');
-                                setModalSpice('Medium');
-                              }}
-                              className="px-space-md py-space-xs rounded-full bg-surface-container-high text-tertiary font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-transform flex items-center gap-1 cursor-pointer"
-                              type="button"
-                            >
-                              <span>Customise</span>
-                              <span className="material-symbols-outlined text-[15px]">chevron_right</span>
-                            </button>
-                          </div>
+                          <button
+                            onClick={() => navigate(`/product/${item.id}`)}
+                            className="px-space-md py-space-xs rounded-full bg-surface-container-high text-tertiary font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-transform flex items-center gap-1 cursor-pointer"
+                            type="button"
+                          >
+                            <span>Customize</span>
+                            <span className="material-symbols-outlined text-[15px]">chevron_right</span>
+                          </button>
                         ) : (
                           <button
                             onClick={() => handleAddClick(item)}
@@ -395,89 +251,6 @@ const CATEGORY_KEYS = new Set(['all', 'garlic', 'twists', 'pizzas', 'cookies', '
                   <span>View Cart</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </Link>
-              </div>
-            </div>
-          )}
-
-          {/* Customization Drawer Modal */}
-          {activeModalItem && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end justify-center transition-opacity">
-              <div className="w-full max-w-md bg-surface-container-lowest rounded-t-lg p-space-lg shadow-[0_16px_36px_-6px_rgba(23,77,50,0.30)] flex flex-col gap-space-md animate-in slide-in-from-bottom duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex flex-col">
-                    <span className="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Customize Your Bake</span>
-                    <h4 className="font-headline-md text-headline-md text-on-surface">{activeModalItem.name}</h4>
-                  </div>
-                  <button
-                    onClick={() => setActiveModalItem(null)}
-                    className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"
-                    type="button"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">close</span>
-                  </button>
-                </div>
-                <div className="flex flex-col gap-space-sm">
-                  <label className="font-label-md text-label-md text-on-surface">Select Crust / Bread Base</label>
-                  <div className="grid grid-cols-2 gap-space-xs">
-                    <label
-                      onClick={() => setModalCrust('classic')}
-                      className={`flex items-center gap-space-xs p-space-xs rounded-DEFAULT cursor-pointer ${
-                        modalCrust === 'classic' ? 'bg-secondary-container/60 border border-primary/20' : 'bg-surface-container-low'
-                      }`}
-                    >
-                      <input
-                        checked={modalCrust === 'classic'}
-                        onChange={() => setModalCrust('classic')}
-                        className="accent-primary"
-                        name="modal-crust"
-                        type="radio"
-                      />
-                      <span className="font-body-sm text-body-sm text-on-surface">Classic Artisanal</span>
-                    </label>
-                    <label
-                      onClick={() => setModalCrust('wheat')}
-                      className={`flex items-center gap-space-xs p-space-xs rounded-DEFAULT cursor-pointer ${
-                        modalCrust === 'wheat' ? 'bg-secondary-container/60 border border-primary/20' : 'bg-surface-container-low'
-                      }`}
-                    >
-                      <input
-                        checked={modalCrust === 'wheat'}
-                        onChange={() => setModalCrust('wheat')}
-                        className="accent-primary"
-                        name="modal-crust"
-                        type="radio"
-                      />
-                      <span className="font-body-sm text-body-sm text-on-surface">Whole Wheat (+₹20)</span>
-                    </label>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-space-sm">
-                  <label className="font-label-md text-label-md text-on-surface">Spice Level</label>
-                  <div className="flex gap-space-xs">
-                    {['Mild', 'Medium', 'Spicy 🔥'].map(s => (
-                      <button
-                        key={s}
-                        onClick={() => setModalSpice(s)}
-                        className={`flex-1 py-1.5 rounded-full font-label-md text-label-md text-center transition-colors ${
-                          modalSpice === s ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface'
-                        }`}
-                        type="button"
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="pt-space-xs">
-                  <button
-                    onClick={handleModalConfirm}
-                    className="w-full py-space-sm rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container active:scale-98 transition-all flex items-center justify-center gap-space-xs"
-                    type="button"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">done</span>
-                    <span>Apply & Add to Cart (₹{activeModalItem.price + (modalCrust === 'wheat' ? 20 : 0)})</span>
-                  </button>
-                </div>
               </div>
             </div>
           )}

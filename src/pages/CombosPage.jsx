@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppFooter from '../components/layout/AppFooter.jsx';
+import combosPageData from '../data/combosPage.json';
 
     function CombosPage({ onAddToCart }) {
-      const [selectedBase, setSelectedBase] = useState({ name: 'Pizza Slice', cost: 80 });
-      const [selectedSide, setSelectedSide] = useState({ name: 'French Fries', cost: 60 });
-      const [selectedDrink, setSelectedDrink] = useState({ name: 'Real Fruit Juice', cost: 35 });
-      const [guestCount, setGuestCount] = useState(15);
+      const { presetCombos, bases, sides, drinks, defaultGuestCount } = combosPageData;
+      const [selectedBase, setSelectedBase] = useState(bases[0]);
+      const [selectedSide, setSelectedSide] = useState(sides[0]);
+      const [selectedDrink, setSelectedDrink] = useState(drinks[0]);
+      const [guestCount, setGuestCount] = useState(defaultGuestCount);
       const [toastMsg, setToastMsg] = useState('');
 
       const perBox = selectedBase.cost + selectedSide.cost + selectedDrink.cost;
@@ -39,45 +41,6 @@ import AppFooter from '../components/layout/AppFooter.jsx';
         );
         window.open(`https://wa.me/919711636718?text=${msg}`, '_blank');
       };
-
-      const presetCombos = [
-        {
-          id: 'preset-1',
-          name: 'Pizza Slice + Burger + Cold Drink',
-          price: 189,
-          desc: 'Fresh oven-baked pan pizza slice, handcrafted veggie burger with melting cheddar, and a chilled bubbly beverage.',
-          badge: 'Most Popular for Kids',
-          badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed',
-          img: '/images/asset-24.jpg'
-        },
-        {
-          id: 'preset-2',
-          name: 'Pizza Slice + French Fries + Real Fruit Juice',
-          price: 179,
-          desc: 'Cheese pizza slice, golden crispy french fries in party carton, and a Real Fruit Power juice pack.',
-          badge: 'Party Favorite',
-          badgeClass: 'bg-secondary-container text-on-secondary-container',
-          img: '/images/asset-25.jpg'
-        },
-        {
-          id: 'preset-3',
-          name: 'Sandwich + French Fries + Real Fruit Juice',
-          price: 159,
-          desc: 'Multi-layer fresh garden vegetable club sandwich with creamy spread, crisp potato fries, and Real Fruit juice.',
-          badge: 'Light & Fresh',
-          badgeClass: 'bg-surface-variant text-on-surface',
-          img: '/images/asset-26.jpg'
-        },
-        {
-          id: 'preset-4',
-          name: 'Burger + Garlic Bread + French Fries + Real Juice',
-          price: 219,
-          desc: 'Veggie cheese burger, herb garlic bread slices, crispy potato fries, and a Real Fruit Power juice pack.',
-          badge: 'Grand Feast Box',
-          badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed',
-          img: '/images/asset-27.jpg'
-        }
-      ];
 
       return (
         <main className="flex flex-col relative w-full pt-28 pb-36 px-margin">
@@ -203,11 +166,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">1. Choose Main Snack</span>
                 <div className="grid grid-cols-3 gap-space-xs">
-                  {[
-                    { name: 'Pizza Slice', cost: 80 },
-                    { name: 'Veg Burger', cost: 85 },
-                    { name: 'Club Sandwich', cost: 70 }
-                  ].map(b => (
+                  {bases.map(b => (
                     <button
                       key={b.name}
                       onClick={() => setSelectedBase(b)}
@@ -226,10 +185,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">2. Choose Side Crunchy</span>
                 <div className="grid grid-cols-2 gap-space-xs">
-                  {[
-                    { name: 'French Fries', cost: 60 },
-                    { name: 'Garlic Bread (2 pcs)', cost: 55 }
-                  ].map(s => (
+                  {sides.map(s => (
                     <button
                       key={s.name}
                       onClick={() => setSelectedSide(s)}
@@ -248,11 +204,7 @@ import AppFooter from '../components/layout/AppFooter.jsx';
               <div className="flex flex-col gap-space-2xs">
                 <span className="font-label-md text-label-md text-on-surface">3. Choose Refreshment</span>
                 <div className="grid grid-cols-3 gap-space-xs">
-                  {[
-                    { name: 'Real Fruit Juice', cost: 35 },
-                    { name: 'Cold Drink', cost: 40 },
-                    { name: 'Chocolate Shake', cost: 65 }
-                  ].map(d => (
+                  {drinks.map(d => (
                     <button
                       key={d.name}
                       onClick={() => setSelectedDrink(d)}

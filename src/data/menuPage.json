@@ -1,0 +1,131 @@
+{
+  "categories": [
+    { "key": "all", "label": "All Products" },
+    { "key": "garlic", "label": "Garlic Breads" },
+    { "key": "twists", "label": "Breads & Twists" },
+    { "key": "pizzas", "label": "Pizzas & Toast" },
+    { "key": "cookies", "label": "Homemade Cookies" },
+    { "key": "sweet", "label": "Sweet Treats" },
+    { "key": "combos", "label": "Party Combos" }
+  ],
+  "products": [
+    {
+      "id": "menu-1",
+      "name": "Regular Garlic Bread",
+      "category": "garlic",
+      "desc": "Freshly baked garlic bread with aromatic herbs & garlic butter.",
+      "price": 89,
+      "servingOptions": [
+        { "key": "classic", "label": "Classic", "price": 89 },
+        { "key": "guiltFree", "label": "Guilt Free", "price": 115 }
+      ],
+      "img": "/images/asset-15.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-2",
+      "name": "Stuffed Garlic Bread",
+      "category": "garlic",
+      "bestseller": true,
+      "desc": "Loaded with gooey mozzarella, sweet corn & jalapeño slices.",
+      "price": 159,
+      "servingOptions": [
+        { "key": "classic", "label": "Classic", "price": 159 },
+        { "key": "guiltFree", "label": "Guilt Free", "price": 185 }
+      ],
+      "img": "/images/asset-16.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-3",
+      "name": "Braided Garlic Bread",
+      "category": "garlic",
+      "badge1": "Classic",
+      "desc": "Beautifully braided golden loaf brushed generously with herb butter.",
+      "price": 99,
+      "img": "/images/asset-17.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-4",
+      "name": "Golden Veggie Twist - Semolina",
+      "category": "twists",
+      "badge1": "Veggie",
+      "badge2": "Tandoori Paneer",
+      "desc": "Cheesy twist bread prepared with your custom choice of filling.",
+      "price": 125,
+      "servingOptions": [
+        { "key": "veggies", "label": "Veggies", "price": 125 },
+        { "key": "paneer", "label": "Paneer", "price": 150 }
+      ],
+      "img": "/images/asset-18.jpg",
+      "canCustomize": true
+    },
+    {
+      "id": "menu-5",
+      "name": "Homemade Pizza",
+      "category": "pizzas",
+      "badge1": "Scratch Base",
+      "isNew": true,
+      "desc": "Base made from scratch with fresh paneer, crisp bell peppers & mozzarella.",
+      "price": 269,
+      "customization": {
+        "baseOptions": [
+          { "key": "maida", "label": "Maida Base", "price": 269 },
+          { "key": "wholeWheat", "label": "Whole Wheat Base", "price": 289 }
+        ],
+        "fixedToppings": ["Onion", "Capsicum", "Tomato", "Corn"],
+        "extraToppings": [
+          { "key": "paneer", "label": "Paneer", "price": 20 },
+          { "key": "redPaprika", "label": "Red Paprika", "price": 20 },
+          { "key": "olive", "label": "Olive", "price": 20 },
+          { "key": "jalapeno", "label": "Jalapeno", "price": 20 }
+        ]
+      },
+      "img": "/images/asset-19.jpg",
+      "canCustomize": true
+    },
+    {
+      "id": "menu-6",
+      "name": "Avocado Toast",
+      "category": "pizzas",
+      "badge1": "Healthy Choice",
+      "isNew": true,
+      "desc": "Smashed fresh avocado, tomato, crisp onion & coriander on artisan bread.",
+      "price": 289,
+      "img": "/images/asset-20.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-7",
+      "name": "Twisted Choco Fill",
+      "category": "sweet",
+      "badge1": "Pure Indulgence",
+      "isNew": true,
+      "desc": "Soft twisted sweet bread loaded with warm melted Belgian chocolate.",
+      "price": 149,
+      "img": "/images/asset-21.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-8",
+      "name": "Choco Chunk Cookies",
+      "category": "cookies",
+      "badge1": "Fresh Batch",
+      "desc": "Box of 4. Crispy edges, chewy gooey center with premium cocoa.",
+      "price": 159,
+      "img": "/images/asset-22.jpg",
+      "canCustomize": false
+    },
+    {
+      "id": "menu-9",
+      "name": "Artisan Butter Cookies",
+      "category": "cookies",
+      "badge1": "Pure Butter",
+      "desc": "Melt-in-mouth classic bakery style cookies, baked with farm butter.",
+      "price": 139,
+      "img": "/images/asset-23.jpg",
+      "canCustomize": false
+    }
+  ]
+}

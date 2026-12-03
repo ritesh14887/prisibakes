@@ -22,7 +22,7 @@ function AppRoutes({ cart, cartCount, cartTotal, onAddToCart, onUpdateQty, onRem
       />
       <Route path="/combos" element={<CombosPage onAddToCart={onAddToCart} />} />
       <Route
-        path="/product/golden-veggie-twist"
+        path="/product/:productId"
         element={<ProductDetailPage onAddToCart={onAddToCart} />}
       />
       <Route
